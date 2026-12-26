@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+Sitemap: https://iamfabri.com/sitemap.xml
+Sitemap: https://iamfabri.com/english/sitemap.xml

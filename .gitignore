@@ -1,0 +1,9 @@
+.env
+.env.*
+
+# System files
+.DS_Store
+Thumbs.db
+
+# Local files
+local/

@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fabri | Inglês, Jogos e Código</title>
+  <meta name="description" content="Aulas de inglês, jogos, projetos de software e canais no YouTube de Fabrício Figueiredo (Fabri), professor e desenvolvedor.">
+  <meta name="theme-color" content="#07070a">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Fabri | Inglês, Jogos e Código">
+  <meta property="og:description" content="Aulas de inglês, jogos e código.">
+  <meta property="og:image" content="https://iamfabri.com/assets/share.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta property="og:url" content="https://iamfabri.com/pt-br/">
+  <link rel="canonical" href="https://iamfabri.com/pt-br/">
+  <link rel="alternate" hreflang="en" href="https://iamfabri.com/">
+  <link rel="alternate" hreflang="pt-BR" href="https://iamfabri.com/pt-br/">
+  <link rel="alternate" hreflang="x-default" href="https://iamfabri.com/">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/styles.css">
+  <script src="../assets/hub.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#content">Pular para o conteúdo</a>
+  <canvas id="matrix" aria-hidden="true"></canvas>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="#home"><img src="../assets/lantern.svg" alt="" width="42" height="26">FABRI <span aria-hidden="true">//_</span></a>
+      <button type="button" class="menu-button" aria-expanded="false" aria-controls="menu">Menu</button>
+      <nav id="menu" class="menu" aria-label="Principal">
+        <ul>
+          <li><a href="#home">Início</a></li>
+          <li><a href="#games">Jogos</a></li>
+          <li><a href="#projects">Projetos</a></li>
+          <li><a href="#channels">Canais</a></li>
+          <li><a href="#about">Sobre</a></li>
+          <li><a href="https://iamfabri.com/portfolio/" target="_blank" rel="noopener">Portfólio<span aria-hidden="true"> ↗</span></a></li>
+          <li><a href="https://iamfabri.com/english/" target="_blank" rel="noopener">Inglês<span aria-hidden="true"> ↗</span></a></li>
+          <li><a href="https://iamfabri.com/blog/pt-br/" target="_blank" rel="noopener">Blog<span aria-hidden="true"> ↗</span></a></li>
+          <li><a href="https://iamfabri.com/latitudes/" target="_blank" rel="noopener">Latitudes<span aria-hidden="true"> ↗</span></a></li>
+        </ul>
+      </nav>
+      <nav class="languages" aria-label="Idioma">
+        <a href="../" lang="en" hreflang="en" data-language>EN</a>
+        <a href="../pt-br/" lang="pt-BR" hreflang="pt-BR" data-language aria-current="true">PT-BR</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="content" tabindex="-1">
+    <section id="home" class="hero wrap">
+      <img class="portrait" src="../assets/fabri.webp" alt="Fabri na neve, no Chile" width="500" height="500">
+      <div class="title">
+        <button type="button" class="lantern" aria-pressed="false" aria-label="Iluminar o nome" title="Iluminar o nome" disabled>
+          <svg viewBox="2 0 112 64" aria-hidden="true">
+            <path class="metal" d="M18 22H9l-5 5v10l5 5h9M18 20h56v24H18zM74 20l16-10h15v44H90L74 44zM90 10v44"/>
+            <path class="detail" d="M33 38l8-12M45 38l8-12M56 15h13"/>
+            <path class="lens" d="M105 13q12 19 0 38z"/>
+          </svg>
+        </button>
+        <h1>FABRI <span aria-hidden="true">//_</span></h1>
+      </div>
+      <p>Ensino inglês, crio jogos e desenvolvo software.</p>
+      <div class="actions">
+        <a class="button primary" href="#games">Ver os jogos</a>
+        <a class="button" href="#channels">Ver os canais</a>
+      </div>
+      <ul class="quick-links">
+        <li><a href="https://iamfabri.com/portfolio/" target="_blank" rel="noopener">Portfólio</a></li>
+        <li><a href="https://iamfabri.com/english/" target="_blank" rel="noopener">Inglês</a></li>
+        <li><a href="https://iamfabri.com/blog/pt-br/" target="_blank" rel="noopener">Blog</a></li>
+        <li><a href="https://iamfabri.com/latitudes/" target="_blank" rel="noopener">Latitudes</a></li>
+      </ul>
+    </section>
+
+    <section id="games" class="wrap" aria-labelledby="games-title">
+      <h2 id="games-title">Jogos</h2>
+      <article class="featured">
+        <img src="../assets/farol-vii.jpg" alt="Lira, de capa azul com capuz, segura um lampião aceso sob o céu noturno" width="824" height="800">
+        <div class="featured-text">
+          <p class="tag">Em desenvolvimento</p>
+          <h3>Farol VII</h3>
+          <p class="subtitle" lang="en">While We Are Remembered</p>
+          <p>Uma história sobre lembrar, e ser lembrado. Acompanhe Lira no jogo narrativo 2D que estou criando na Godot.</p>
+          <div class="actions">
+            <a class="button" href="https://iamfabri.com/farol7/" target="_blank" rel="noopener">Conhecer o Farol VII</a>
+          </div>
+        </div>
+      </article>
+        <ul class="cards two-columns">
+          <li class="card">
+            <img class="shot" src="../assets/game-et-varginha.jpg" alt="" width="640" height="320" loading="lazy">
+            <h3><a href="https://iamfabri.com/et-varginha-game-2d/" target="_blank" rel="noopener">O ET de Varginha</a></h3>
+            <p>Janeiro de 1996. Você é estagiária de uma rádio e tem uma noite para investigar acontecimentos estranhos.</p>
+            <p class="tag">Mistério</p>
+          </li>
+          <li class="card">
+            <img class="shot" src="../assets/game-exchange.jpg" alt="" width="640" height="320" loading="lazy">
+            <h3><a href="https://iamfabri.com/exchange-program-game/" target="_blank" rel="noopener">Exchange Program Game</a></h3>
+            <p>Passe por aeroportos e cidades, converse em inglês e guarde palavras novas na mochila.</p>
+            <p class="tag">Sala de aula, inglês</p>
+          </li>
+          <li class="card">
+            <img class="shot" src="../assets/game-vault-riddle.jpg" alt="" width="640" height="320" loading="lazy">
+            <h3><a href="https://iamfabri.com/vault-riddle/" target="_blank" rel="noopener">The Vault Riddle</a></h3>
+            <p>Resolva enigmas para achar o código do cofre e veja cada solução passo a passo em um jogo de plataforma.</p>
+            <p class="tag">Sala de aula, matemática</p>
+          </li>
+          <li class="card">
+            <img class="shot" src="../assets/game-escolha-e-crie.jpg" alt="" width="640" height="320" loading="lazy">
+            <h3><a href="https://iamfabri.com/escolha-e-crie/" target="_blank" rel="noopener">Escolha e Crie</a></h3>
+            <p>Escolha quem, onde e o que acontece para criar uma história e depois jogue essa história.</p>
+            <p class="tag">Sala de aula, escrita</p>
+          </li>
+        </ul>
+    </section>
+
+    <section id="projects" class="wrap" aria-labelledby="projects-title">
+      <h2 id="projects-title">Projetos</h2>
+      <div class="project-groups">
+        <div>
+          <h3>Software</h3>
+        <ul class="cards two-columns">
+          <li class="card">
+            <img class="shot" src="../assets/project-monitor-test.jpg" alt="" width="640" height="320" loading="lazy">
+            <h4><a href="https://iamfabri.com/monitor-test/pt-br/" target="_blank" rel="noopener">Monitor Test</a></h4>
+            <p>Seis testes de tela que rodam no navegador: pixel morto, ghosting, degradês, preto e branco, geometria e nitidez de texto.</p>
+            <p class="tag">Ferramenta web</p>
+          </li>
+          <li class="card">
+            <img class="shot" src="../assets/project-calculadora.jpg" alt="" width="640" height="320" loading="lazy">
+            <h4><a href="https://iamfabri.com/calculadora-de-churrasco/" target="_blank" rel="noopener">Calculadora de Churrasco</a></h4>
+            <p>Diga quem vai e quanto tempo dura, e receba a lista de compras: carne, bebida, carvão e gelo.</p>
+            <p class="tag">Ferramenta web</p>
+          </li>
+          <li class="card">
+            <img class="shot" src="../assets/project-lighthouse.jpg" alt="" width="640" height="320" loading="lazy">
+            <h4><a href="https://github.com/iamfabri/lighthouse-statusline" target="_blank" rel="noopener">Lighthouse Statusline</a></h4>
+            <p>Uma barra de status para o Claude Code que mostra o contexto e os limites de uso antes de você chegar neles.</p>
+            <p class="tag">Ferramenta para devs</p>
+          </li>
+          <li class="card">
+            <img class="shot" src="../assets/project-cdu.jpg" alt="" width="640" height="320" loading="lazy">
+            <h4><a href="https://github.com/iamfabri/jogo-cdu" target="_blank" rel="noopener">Jogo CDU</a></h4>
+            <p>Um jogo de terminal para o 3º ano praticar centenas, dezenas e unidades.</p>
+            <p class="tag">Python, educação</p>
+          </li>
+        </ul>
+        </div>
+        <div>
+          <h3>Colaborações</h3>
+        <ul class="cards ">
+          <li class="card">
+            <img class="shot" src="../assets/project-claudia.jpg" alt="" width="640" height="320" loading="lazy">
+            <h4><a href="https://iamfabri.com/claudia-cordeiro/" target="_blank" rel="noopener">Claudia Cordeiro Oficial</a></h4>
+            <p>A página do canal da Claudia Cordeiro no YouTube.</p>
+            <p class="tag">Site</p>
+          </li>
+        </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="channels" class="wrap" aria-labelledby="channels-title">
+      <h2 id="channels-title">Canais</h2>
+        <ul class="cards compact">
+          <li class="card">
+            <h3><a href="https://youtube.com/@iamfabri" target="_blank" rel="noopener">Fabri</a></h3>
+            <p>Reflexões e vida</p>
+          </li>
+          <li class="card">
+            <h3><a href="https://youtube.com/@teacher-fabri" target="_blank" rel="noopener">Teacher Fabri</a></h3>
+            <p>Educação</p>
+          </li>
+          <li class="card">
+            <h3><a href="https://youtube.com/@shorts-fabri" target="_blank" rel="noopener">Fabri Shorts</a></h3>
+            <p>Versão de bolso do universo Fabri</p>
+          </li>
+          <li class="card">
+            <h3><a href="https://youtube.com/@initfabri" target="_blank" rel="noopener">Init Fabri</a></h3>
+            <p>Games</p>
+          </li>
+          <li class="card">
+            <h3><a href="https://youtube.com/@eliterate.stream" target="_blank" rel="noopener">Eliterate</a></h3>
+            <p>Poesia e literatura</p>
+          </li>
+          <li class="card">
+            <h3><a href="https://youtube.com/@ineffable.sounds" target="_blank" rel="noopener">Ineffable</a></h3>
+            <p>Lo-fi e chill</p>
+          </li>
+          <li class="card">
+            <h3><a href="https://youtube.com/@fabri.sessions" target="_blank" rel="noopener">Fabri Sessions</a></h3>
+            <p>Música</p>
+          </li>
+        </ul>
+    </section>
+
+    <section id="about" class="wrap" aria-labelledby="about-title">
+      <h2 id="about-title">Sobre</h2>
+      <div class="about">
+        <p>Sou Fabrício Figueiredo, também chamado de Fabri, ou “Fessor Fabrício” pelos alunos: professor de inglês, criador de jogos e desenvolvedor de Minas Gerais.</p>
+        <p>Sou formado em Letras e em Análise e Desenvolvimento de Sistemas. Alguns dos meus jogos são atividades para a sala de aula, e Farol VII é uma história minha.</p>
+        <p><a href="about/">Mais sobre mim →</a></p>
+        <ul class="profiles">
+          <li><a href="https://github.com/iamfabri" target="_blank" rel="noopener">GitHub</a></li>
+          <li><a href="https://www.linkedin.com/in/iamfabri/" target="_blank" rel="noopener">LinkedIn</a></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <p class="signature" lang="en">[[ THE HOLY GHOST IS REAL ]]</p>
+      <p>© 2025-<span data-year>2026</span> Fabrício Figueiredo. Todos os direitos reservados.</p>
+      <button type="button" class="animation-toggle" data-pause="Pausar animação" data-play="Retomar animação" hidden>Pausar animação</button>
+    </div>
+  </footer>
+</body>
+</html>

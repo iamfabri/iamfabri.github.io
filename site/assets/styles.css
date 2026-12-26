@@ -1,0 +1,1578 @@
+/* The fonts use the SIL Open Font License. The licenses are in the fonts folder. */
+@font-face {
+  font-display: swap;
+  font-family: "Orbitron";
+  font-weight: 400 900;
+  src: url("fonts/orbitron.ttf") format("truetype");
+}
+
+@font-face {
+  font-display: swap;
+  font-family: "Share Tech Mono";
+  src: url("fonts/share-tech-mono.ttf") format("truetype");
+}
+
+/* The lettering of the Farol VII page. */
+@font-face {
+  font-display: swap;
+  font-family: "IM Fell English SC";
+  src: url("fonts/im-fell-english-sc.ttf") format("truetype");
+}
+
+:root {
+  --background: #07070a;
+  --panel: #0c1114;
+  --line: #1f4a48;
+  --green: #00ff41;
+  --cyan: #00e0ff;
+  --text: #eef5f0;
+  --muted: #a9b8af;
+  --display: "Orbitron", "Arial Black", sans-serif;
+  --mono: "Share Tech Mono", Consolas, monospace;
+  --body: system-ui, "Segoe UI", Roboto, sans-serif;
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+html {
+  background: var(--background);
+  scroll-padding-top: 5rem;
+}
+
+body {
+  color: var(--text);
+  font: 1.0625rem/1.6 var(--body);
+  overflow-wrap: break-word;
+}
+
+ul {
+  list-style: none;
+  padding: 0;
+}
+
+img {
+  display: block;
+  height: auto;
+  max-width: 100%;
+}
+
+a {
+  color: var(--cyan);
+}
+
+:focus-visible {
+  outline: 3px solid var(--green);
+  outline-offset: 3px;
+  scroll-margin-block: 1rem;
+}
+
+main:focus {
+  outline: none;
+}
+
+.wrap {
+  margin-inline: auto;
+  max-width: 70rem;
+  padding-inline: 1.25rem;
+}
+
+.skip {
+  background: var(--green);
+  color: var(--background);
+  font-weight: 700;
+  left: 1rem;
+  padding: 0.75rem 1rem;
+  position: fixed;
+  top: -5rem;
+  z-index: 3;
+}
+
+.skip:focus {
+  top: 1rem;
+}
+
+#matrix {
+  height: 100vh;
+  height: 100lvh;
+  inset: 0;
+  opacity: 0.2;
+  pointer-events: none;
+  position: fixed;
+  width: 100%;
+  z-index: -1;
+}
+
+/* Header */
+
+.site-header {
+  background: rgb(7 7 10 / 0.95);
+  border-bottom: 1px solid var(--line);
+  font-family: var(--mono);
+  position: sticky;
+  top: 0;
+  z-index: 2;
+}
+
+.site-header .wrap {
+  align-items: center;
+  display: flex;
+  gap: 1.5rem;
+  min-height: 4rem;
+}
+
+.site-header a {
+  align-items: center;
+  display: inline-flex;
+  min-height: 2.75rem;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.brand {
+  color: var(--green);
+  flex: none;
+  font-family: var(--display);
+  font-weight: 700;
+  gap: 0.4em;
+}
+
+.brand span,
+h1 span {
+  color: var(--cyan);
+}
+
+.menu {
+  margin-left: auto;
+}
+
+.menu ul {
+  display: flex;
+  gap: 1rem;
+}
+
+.menu a {
+  color: var(--text);
+}
+
+.menu a:hover,
+.languages a:hover {
+  color: var(--green);
+}
+
+.menu span {
+  white-space: pre;
+}
+
+.menu-button {
+  background: none;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  color: var(--text);
+  cursor: pointer;
+  display: none;
+  font: inherit;
+  min-height: 2.75rem;
+  padding-inline: 0.75rem;
+}
+
+.menu-button[aria-expanded="true"] {
+  border-color: var(--green);
+  color: var(--green);
+}
+
+.soon {
+  align-items: center;
+  color: var(--muted);
+  display: inline-flex;
+  min-height: 2.75rem;
+  min-width: 4.75rem;
+  position: relative;
+  white-space: nowrap;
+}
+
+.soon small {
+  color: var(--cyan);
+  font-size: 0.75rem;
+  left: 0;
+  position: absolute;
+  top: 1.75rem;
+}
+
+.languages {
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  display: flex;
+}
+
+.languages a {
+  color: var(--muted);
+  padding-inline: 0.75rem;
+}
+
+.languages a[aria-current] {
+  background: var(--green);
+  color: var(--background);
+}
+
+/* Sections */
+
+section {
+  padding-block: 3.5rem;
+}
+
+h1,
+h2 {
+  font-family: var(--display);
+  line-height: 1.15;
+}
+
+h1 {
+  color: var(--green);
+  font-size: 1em;
+  isolation: isolate;
+  position: relative;
+  text-shadow: 0 0 28px rgb(0 255 65 / 0.45);
+  transition: color 0.25s;
+  white-space: nowrap;
+}
+
+h2 {
+  color: var(--green);
+  font-size: clamp(1.6rem, 5vw, 2.25rem);
+  margin-bottom: 1.5rem;
+}
+
+h3,
+h4 {
+  font-size: 1.2rem;
+  line-height: 1.3;
+}
+
+.hero {
+  padding-block: clamp(2rem, 6vh, 3.5rem) 1.5rem;
+}
+
+/* The lantern and its beam use em, so they follow the size of the name. */
+.title {
+  align-items: center;
+  display: flex;
+  font-size: clamp(2.75rem, 10vw, 5.25rem);
+  gap: 0.2em;
+}
+
+.lantern {
+  background: none;
+  border: 2px solid transparent;
+  border-radius: 8px;
+  color: inherit;
+  flex: none;
+  font-size: inherit;
+  min-height: 2.75rem;
+  padding: 0;
+  position: relative;
+  transform: translateY(0.18em);
+  width: 1.45em;
+  z-index: 1;
+}
+
+.lantern:enabled {
+  cursor: pointer;
+}
+
+.lantern svg {
+  display: block;
+  fill: none;
+  overflow: visible;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 4;
+  transform: rotate(-9deg);
+}
+
+.lantern .metal {
+  fill: #0b2415;
+  stroke: var(--green);
+}
+
+.lantern .detail {
+  stroke: var(--cyan);
+}
+
+.lantern .lens {
+  fill: var(--line);
+  transition: fill 0.25s;
+}
+
+@media (hover: hover) {
+  .lantern[aria-pressed="false"]:enabled:hover .lens {
+    fill: var(--cyan);
+  }
+}
+
+/* The beam stays behind the letters, which get lighter. */
+h1::before {
+  background: linear-gradient(90deg, rgb(190 255 215 / 0.35), rgb(0 224 255 / 0.15) 65%, transparent);
+  clip-path: polygon(0 47%, 100% 0, 100% 100%, 0 75%);
+  content: "";
+  inset: -0.35em -1rem -0.2em -0.26em;
+  opacity: 0;
+  position: absolute;
+  transition: opacity 0.25s;
+  z-index: -1;
+}
+
+.lantern[aria-pressed="true"] .lens {
+  fill: #eafff0;
+}
+
+.lantern[aria-pressed="true"] + h1 {
+  color: #c4ffd2;
+}
+
+.lantern[aria-pressed="true"] + h1::before {
+  opacity: 1;
+}
+
+.hero p {
+  font-size: clamp(1.2rem, 3.5vw, 1.6rem);
+  margin-block: 0.75rem 1.5rem;
+}
+
+/* A quiet line of text links under the buttons. */
+.quick-links {
+  display: flex;
+  flex-wrap: wrap;
+  margin-top: 0.75rem;
+  font-family: var(--mono);
+}
+
+.quick-links li + li::before {
+  content: "·";
+  color: var(--muted);
+}
+
+.quick-links a {
+  display: inline-block;
+  padding: 0.6rem 0.75rem;
+  color: var(--muted);
+  text-underline-offset: 0.25em;
+}
+
+.quick-links li:first-child a {
+  padding-left: 0;
+}
+
+.quick-links a:hover {
+  color: var(--green);
+}
+
+/* With room for the whole menu, these links would only repeat the header. */
+@media (min-width: 70rem) {
+  .quick-links {
+    display: none;
+  }
+}
+
+/* Channels fit two by two on phones. */
+@media (max-width: 30rem) {
+  .cards.compact {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* About page */
+.about-page section {
+  padding-block: 2rem 0;
+}
+
+.about-page {
+  max-width: 52rem;
+  padding-bottom: 3rem;
+}
+
+.about-page h1 {
+  font-size: clamp(2rem, 7vw, 3rem);
+  margin-bottom: 0.75rem;
+}
+
+.back {
+  margin-left: auto;
+  color: var(--text);
+}
+
+.intro {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 2rem;
+  padding-top: 2.5rem;
+}
+
+.intro > div {
+  flex: 1 1 18rem;
+}
+
+.intro .portrait {
+  width: 200px;
+  border: 3px solid var(--green);
+  border-radius: 50%;
+}
+
+.timeline {
+  list-style: none;
+  padding: 0;
+  border-left: 2px solid var(--line);
+}
+
+.timeline li {
+  display: grid;
+  grid-template-columns: 8rem 1fr;
+  gap: 0.25rem 1rem;
+  padding: 0.6rem 0 0.6rem 1.25rem;
+}
+
+.when {
+  color: var(--green);
+  font-family: var(--mono);
+}
+
+@media (max-width: 30rem) {
+  .timeline li {
+    grid-template-columns: 1fr;
+  }
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  list-style: none;
+  padding: 0;
+  counter-reset: place;
+}
+
+.chips li {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 0.35rem 1rem;
+}
+
+.flags li {
+  align-items: center;
+  display: inline-flex;
+  gap: 0.6rem;
+}
+
+.flags img {
+  border-radius: 2px;
+}
+
+.chips li.counting {
+  background: none;
+  border-style: dashed;
+  color: var(--green);
+  font-family: var(--mono);
+}
+
+.contact {
+  display: flex;
+  gap: 1rem;
+  margin-top: 2.5rem;
+}
+
+/* The featured game starts close to the introduction. */
+#games {
+  padding-top: 1.5rem;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.button {
+  background: var(--background);
+  border: 2px solid var(--cyan);
+  border-radius: 6px;
+  color: var(--text);
+  font-weight: 600;
+  padding: 0.65rem 1.25rem;
+  text-decoration: none;
+}
+
+.button.primary {
+  background: var(--green);
+  border-color: var(--green);
+  color: var(--background);
+}
+
+.button:hover {
+  box-shadow: 0 0 18px rgb(0 224 255 / 0.5);
+}
+
+/* Featured game */
+
+.featured {
+  background: var(--panel);
+  border: 1px solid var(--cyan);
+  border-radius: 10px;
+  display: grid;
+  margin-bottom: 1.25rem;
+  overflow: hidden;
+}
+
+.featured img {
+  height: 100%;
+  object-fit: cover;
+  width: 100%;
+}
+
+.featured-text {
+  align-self: center;
+  padding: 1.5rem;
+}
+
+.featured h3 {
+  font-size: clamp(2rem, 6vw, 3rem);
+  margin-top: 0.4rem;
+}
+
+.featured .subtitle {
+  color: var(--cyan);
+  font-size: 1.25rem;
+  margin-bottom: 1rem;
+}
+
+.featured .actions {
+  margin-top: 1.5rem;
+}
+
+.tag {
+  color: var(--green);
+  font-family: var(--mono);
+}
+
+/* Cards */
+
+.cards {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 1.25rem;
+  position: relative;
+  transition: border-color 0.2s;
+}
+
+.card p {
+  color: var(--muted);
+}
+
+/* The screenshot runs to the edges of its card. */
+.card .shot {
+  aspect-ratio: 2;
+  border-bottom: 1px solid var(--line);
+  border-radius: 7px 7px 0 0;
+  margin: -1.25rem -1.25rem 0.5rem;
+  max-width: none;
+  object-fit: cover;
+  width: calc(100% + 2.5rem);
+}
+
+.card .tag {
+  color: var(--green);
+  margin-top: auto;
+}
+
+.card a {
+  color: var(--text);
+  text-decoration: none;
+}
+
+/* The link covers its whole card. */
+.card a::after {
+  border-radius: 8px;
+  content: "";
+  inset: 0;
+  position: absolute;
+}
+
+.card a {
+  scroll-margin-block: 2.5rem 12rem;
+}
+
+.card a:focus-visible {
+  outline: none;
+}
+
+.card a:focus-visible::after {
+  outline: 3px solid var(--green);
+  outline-offset: 3px;
+}
+
+.card:hover {
+  border-color: var(--cyan);
+}
+
+.card:hover a {
+  color: var(--cyan);
+}
+
+.compact {
+  grid-template-columns: repeat(auto-fill, minmax(min(15rem, 100%), 1fr));
+}
+
+.project-groups {
+  display: grid;
+  gap: 2rem 1.25rem;
+}
+
+.project-groups > div {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.project-groups .cards {
+  flex: 1;
+}
+
+/* A single collaboration keeps its own height beside the taller list. */
+.project-groups > div:last-child .cards {
+  flex: none;
+}
+
+.project-groups h3 {
+  color: var(--cyan);
+}
+
+/* About and footer */
+
+.about {
+  background: var(--panel);
+  border-left: 3px solid var(--green);
+  max-width: 46rem;
+  padding: 1.5rem;
+}
+
+.about p {
+  margin-bottom: 1rem;
+  max-width: 62ch;
+}
+
+.profiles {
+  display: flex;
+  gap: 1.5rem;
+}
+
+.profiles a {
+  display: inline-block;
+  padding-block: 0.5rem;
+}
+
+footer {
+  background: var(--background);
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  padding-block: 2rem;
+  text-align: center;
+}
+
+.signature {
+  color: var(--green);
+  font-family: var(--mono);
+  font-size: 1.25rem;
+  margin-bottom: 0.75rem;
+}
+
+.animation-toggle {
+  background: none;
+  border: 1px solid var(--muted);
+  border-radius: 6px;
+  color: var(--text);
+  cursor: pointer;
+  font: inherit;
+  margin-top: 1rem;
+  padding: 0.5rem 1rem;
+}
+
+.animation-toggle:hover {
+  border-color: var(--cyan);
+}
+
+@media (min-width: 40rem) {
+  .two-columns {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  /* With an odd number of projects, the first one takes the whole row. */
+  .project-groups .two-columns > .card:first-child:nth-last-child(odd) {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (min-width: 56rem) {
+  .featured {
+    grid-template-columns: 2fr 3fr;
+  }
+
+  .featured-text {
+    padding: 3rem;
+  }
+
+  .project-groups {
+    grid-template-columns: 2fr 1fr;
+  }
+}
+
+/* Below this width the menu does not fit beside the name. */
+@media (max-width: 69.99rem) {
+  .site-header .wrap {
+    flex-wrap: wrap;
+    gap: 0 0.5rem;
+  }
+
+  .menu {
+    flex-basis: 100%;
+    order: 3;
+  }
+
+  .menu ul {
+    display: grid;
+    gap: 0 2.5rem;
+    grid-template-columns: max-content 1fr;
+  }
+
+  .menu a,
+  .soon {
+    width: 100%;
+  }
+
+  .soon small {
+    margin-left: 0.6em;
+    position: static;
+  }
+
+  .languages {
+    margin-left: auto;
+  }
+}
+
+/* With JavaScript the menu opens from a button. Without it the links stay visible. */
+@media (max-width: 69.99rem) and (scripting: enabled) {
+  .menu-button {
+    display: block;
+    margin-left: auto;
+  }
+
+  .languages {
+    margin-left: 0;
+  }
+
+  .menu {
+    background: var(--background);
+    border-bottom: 1px solid var(--line);
+    inset: 100% 0 auto;
+    padding: 0.5rem 1.25rem;
+    position: absolute;
+  }
+
+  .menu-button[aria-expanded="false"] + .menu {
+    display: none;
+  }
+}
+
+@media (max-width: 26rem) {
+  .brand img {
+    width: 2rem;
+  }
+
+  /* Keeps the end of the beam inside narrow screens. */
+  h1::before {
+    right: 0;
+  }
+
+  .languages a {
+    padding-inline: 0.5rem;
+  }
+}
+
+@media (max-width: 23rem) {
+  .title {
+    font-size: 2.2rem;
+  }
+
+  .site-header .wrap,
+  .menu {
+    padding-inline: 1rem;
+  }
+
+  .menu-button {
+    padding-inline: 0.5rem;
+  }
+
+  .brand span {
+    display: none;
+  }
+
+  .brand {
+    gap: 0.25em;
+  }
+
+  .soon {
+    flex-wrap: wrap;
+  }
+
+  .menu ul {
+    gap: 0 1rem;
+  }
+}
+
+/* High contrast themes replace the colors, so state needs another sign. */
+@media (forced-colors: active) {
+  #matrix,
+  .animation-toggle {
+    display: none;
+  }
+
+  .languages a[aria-current] {
+    text-decoration: underline;
+  }
+
+  h1::before {
+    display: none;
+  }
+
+  .lantern {
+    border-color: Canvas;
+  }
+
+  .lantern[aria-pressed="true"] {
+    border-color: ButtonText;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card,
+  .lantern .lens,
+  h1,
+  h1::before {
+    transition: none;
+  }
+}
+
+/* 404 page: a small playable scene. assets/lira.js moves her. */
+.not-found {
+  text-align: center;
+}
+.stage {
+  display: block;
+  width: 100%;
+  height: clamp(250px, 46vh, 360px);
+  touch-action: manipulation;
+  cursor: pointer;
+  border-bottom: 1px solid var(--line);
+}
+.not-found h1 {
+  font-size: clamp(3.5rem, 14vw, 6rem);
+  line-height: 1.1;
+}
+:root[data-only="en"] .copy:not([lang="en"]),
+:root[data-only="pt"] .copy:not([lang="pt-BR"]) {
+  display: none;
+}
+.keys {
+  display: grid;
+  gap: 0.6rem;
+  max-width: 34rem;
+  margin: 1.5rem auto;
+  text-align: left;
+}
+.keys div {
+  display: grid;
+  grid-template-columns: minmax(7rem, 12rem) 1fr;
+  align-items: center;
+  gap: 1rem;
+}
+.keys dt {
+  color: var(--muted);
+  text-align: right;
+}
+.keys dd {
+  margin: 0;
+}
+kbd {
+  display: inline-block;
+  min-width: 2rem;
+  padding: 0.15rem 0.5rem;
+  border: 1px solid var(--cyan);
+  border-bottom-width: 3px;
+  border-radius: 6px;
+  color: var(--text);
+  font-family: var(--mono);
+  text-align: center;
+}
+.touch-help,
+.lamp-button {
+  display: none;
+}
+.not-found .actions {
+  justify-content: center;
+}
+.language-switch {
+  margin-top: 1.5rem;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
+@media (pointer: coarse) {
+  .keys {
+    display: none;
+  }
+  .touch-help {
+    display: block;
+  }
+  .lamp-button {
+    display: inline-block;
+    margin-bottom: 1rem;
+  }
+}
+.stage.leaving {
+  opacity: 0;
+  transition: opacity 0.7s;
+}
+.door-help {
+  color: var(--muted);
+}
+.message {
+  max-width: 36rem;
+  margin-inline: auto;
+  padding-block: 4rem;
+  text-align: center;
+}
+.message img {
+  margin-inline: auto;
+}
+.message h1 {
+  font-size: 2rem;
+}
+.message blockquote {
+  margin: 2.5rem 0;
+  font-size: 1.25rem;
+}
+.message cite {
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+.message .actions {
+  justify-content: center;
+}
+/* The 404 fits the window: the scene takes whatever height the text leaves. */
+.not-found {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
+  min-height: 560px;
+  padding-block: 0.75rem;
+}
+.not-found .stage {
+  flex: 1 1 0;
+  height: auto;
+  min-height: 200px;
+}
+.not-found h1 {
+  margin: 0.25rem 0;
+  font-size: clamp(2.5rem, 8vh, 4.5rem);
+  line-height: 1.1;
+}
+.not-found .copy p {
+  margin: 0.25rem 0;
+}
+.not-found .keys {
+  grid-template-columns: repeat(2, auto);
+  justify-content: center;
+  gap: 0.4rem 2rem;
+  max-width: none;
+  margin-block: 0.6rem;
+}
+.not-found .keys div {
+  grid-template-columns: auto auto;
+  justify-content: start;
+  gap: 0.6rem;
+}
+.not-found .actions {
+  margin-block: 0.25rem;
+}
+.not-found .language-switch {
+  margin-top: 0.25rem;
+}
+@media (max-width: 760px) {
+  .not-found {
+    height: auto;
+    min-height: 100dvh;
+  }
+  .not-found .stage {
+    flex: none;
+    height: clamp(250px, 46vh, 360px);
+  }
+  .not-found .keys {
+    grid-template-columns: auto;
+  }
+}
+.pad {
+  display: none;
+}
+@media (pointer: coarse) {
+  /* A phone is held like a game console: title on top, scene in the middle, controls under the thumbs. */
+  .not-found {
+    position: relative;
+    height: auto;
+    min-height: 100dvh;
+    padding-block: 3rem 0.75rem;
+  }
+  .not-found h1 {
+    order: 1;
+  }
+  .not-found .copy {
+    order: 2;
+  }
+  .not-found .wall {
+    order: 3;
+  }
+  .not-found .stage {
+    order: 4;
+    flex: 1 0 130px;
+    height: auto;
+    min-height: 130px;
+    margin-block: 0.25rem 0.5rem;
+  }
+  /* Short phones: tighter text so every control stays on screen. */
+  .not-found .copy p {
+    font-size: clamp(0.9rem, 2.4vh, 1.1rem);
+  }
+  .not-found .keys,
+  .not-found .touch-help,
+  .not-found .copy .lamp-button {
+    display: none;
+  }
+  /* Leaving and language stay small in the corners, away from the thumbs. */
+  .not-found .actions {
+    position: absolute;
+    top: 0.5rem;
+    right: 0.75rem;
+    margin: 0;
+  }
+  .not-found .actions a {
+    padding: 0.35rem 0.75rem;
+    font-size: 0.85rem;
+  }
+  .not-found .language-switch {
+    position: absolute;
+    top: 0.85rem;
+    left: 0.75rem;
+    margin: 0;
+    font-size: 0.85rem;
+  }
+  /* Cross-shaped arrows for the left thumb, jump and lantern for the right one. */
+  .pad {
+    order: 5;
+    display: grid;
+    grid-template-columns: repeat(3, min(3.4rem, 14.5vw)) 1fr repeat(2, min(3.6rem, 16vw));
+    grid-template-rows: repeat(3, min(3.4rem, 14.5vw, 8vh));
+    gap: 0.25rem;
+    width: 100%;
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+  }
+  .pad button {
+    display: grid;
+    place-items: center;
+    margin: 0;
+    padding: 0;
+    font-size: 1.5rem;
+    color: var(--green);
+    background: transparent;
+    border: 1px solid var(--green);
+    border-radius: 12px;
+  }
+  .pad button:active {
+    background: rgb(0 255 65 / 0.2);
+  }
+  .pad [data-key="arrowup"] {
+    grid-area: 1 / 2;
+  }
+  .pad [data-key="arrowleft"] {
+    grid-area: 2 / 1;
+  }
+  .pad [data-key="arrowright"] {
+    grid-area: 2 / 3;
+  }
+  .pad [data-key="arrowdown"] {
+    grid-area: 3 / 2;
+  }
+  .pad .jump-button,
+  .pad .lamp-button {
+    aspect-ratio: 1;
+    width: 100%;
+    border-radius: 50%;
+  }
+  .pad .jump-button {
+    grid-area: 1 / 6 / 3 / 7;
+    align-self: center;
+  }
+  .pad .lamp-button {
+    grid-area: 2 / 5 / 4 / 6;
+    align-self: center;
+  }
+  .pad .lamp-button img {
+    filter: grayscale(1) brightness(0.7);
+  }
+  .pad .lamp-button[aria-pressed="true"] {
+    background: rgb(150 245 255 / 0.2);
+  }
+  .pad .lamp-button[aria-pressed="true"] img {
+    filter: none;
+  }
+}
+.not-found {
+  position: relative;
+}
+.wall {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.1rem;
+  margin-block: 0.25rem;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  line-height: 1.2;
+  color: #cdf6fb;
+  text-shadow: 0 0 14px rgb(150 245 255 / 0.7);
+  /* Keeps its room while dark, so nothing jumps when the light comes on. */
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity 0.5s, visibility 0s 0.5s;
+}
+.wall.lit {
+  visibility: visible;
+  opacity: 1;
+  transition: opacity 2.8s ease-in;
+}
+/* The full name is one title, the same size from end to end. It only breaks after the colon. */
+.wall strong {
+  font-family: "IM Fell English SC", "Cormorant Garamond", Georgia, serif;
+  font-weight: 400;
+  font-size: clamp(1.15rem, min(5.6vw, 3.8vh), 2.1rem);
+  text-align: center;
+  color: #f8eedd;
+}
+.wall b {
+  display: inline-block;
+  font-weight: inherit;
+}
+.wall span {
+  font-size: clamp(0.85rem, 2.2vh, 1.15rem);
+  text-align: center;
+  color: #a9d3da;
+}
+.wall a {
+  display: flex;
+  align-items: center;
+  min-height: 40px;
+  margin-top: 0.5rem;
+  padding-inline: 1.25rem;
+  font-family: system-ui, sans-serif;
+  font-size: clamp(0.85rem, 2.4vh, 1rem);
+  text-shadow: none;
+  white-space: nowrap;
+  color: var(--green);
+  border: 1px solid var(--green);
+  border-radius: 999px;
+  text-decoration: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .wall.lit {
+    transition: none;
+  }
+}
+/* The lantern breathes until it is lit for the first time. */
+@media (pointer: coarse) and (prefers-reduced-motion: no-preference) {
+  .pad .lamp-button:not(.used) {
+    animation: beckon 1.6s ease-in-out infinite;
+  }
+}
+@keyframes beckon {
+  50% {
+    box-shadow: 0 0 0 6px rgb(0 255 65 / 0.25);
+  }
+}
+@media (min-width: 900px) {
+  .not-found .stage {
+    min-height: 170px;
+  }
+}
+/* With a mouse, the scene stops growing on big monitors and everything stays together in the middle. */
+@media (min-width: 761px) and (pointer: fine) {
+  .not-found {
+    justify-content: center;
+  }
+  .not-found .stage {
+    flex: 0 1 clamp(170px, 42vh, 460px);
+  }
+}
+/* Low wide screens, such as some TV browsers. */
+@media (min-width: 900px) and (max-height: 600px) and (pointer: fine) {
+  .not-found {
+    min-height: 480px;
+  }
+  .not-found .wall {
+    flex-flow: row wrap;
+    justify-content: center;
+    align-items: center;
+    column-gap: 0.6rem;
+  }
+  .not-found .wall strong,
+  .not-found .wall span {
+    font-size: 1rem;
+  }
+  .not-found .wall a {
+    min-height: 32px;
+    margin: 0;
+  }
+  .not-found .stage {
+    min-height: 130px;
+  }
+}
+/* Upright tablets: keep the words and the scene together instead of leaving a hole between them. */
+@media (pointer: coarse) and (orientation: portrait) and (min-width: 600px) and (min-height: 900px) {
+  .not-found h1 {
+    margin-top: auto;
+  }
+  .not-found .copy p {
+    font-size: 1.3rem;
+  }
+  .not-found .stage {
+    flex: 0 0 44vh;
+  }
+  .pad {
+    margin-top: auto;
+    grid-template-rows: repeat(3, 4.2rem);
+  }
+}
+/* Real 4K screens at 100% zoom: scale the whole page up. */
+@media (min-width: 3000px) and (min-height: 1600px) and (pointer: fine) {
+  html:has(.not-found) {
+    font-size: 170%;
+  }
+  .not-found .stage {
+    flex-basis: 38vh;
+  }
+}
+/* Short upright phones: tighten the top so every control stays on screen. */
+@media (pointer: coarse) and (orientation: portrait) and (max-height: 740px) {
+  .not-found {
+    padding-block: 2.6rem 0.4rem;
+  }
+  .not-found h1 {
+    font-size: clamp(1.8rem, 5.5vh, 2.6rem);
+    margin: 0;
+  }
+  .not-found .copy p {
+    font-size: clamp(0.8rem, 2.2vh, 1rem);
+    line-height: 1.35;
+    margin-block: 0.15rem;
+  }
+  .not-found .wall {
+    margin-block: 0.15rem;
+    line-height: 1.1;
+  }
+  .not-found .wall a {
+    min-height: 36px;
+    margin-top: 0.2rem;
+  }
+  .not-found .stage {
+    flex-basis: 96px;
+    min-height: 96px;
+    margin-block: 0.15rem 0.35rem;
+  }
+  .pad {
+    grid-template-rows: repeat(3, min(3.2rem, 7.4vh));
+    gap: 0.2rem;
+  }
+}
+@media (pointer: coarse) and (orientation: portrait) and (max-height: 600px) {
+  .not-found .wall span {
+    display: none;
+  }
+}
+/* A phone on its side: controls in the two lower corners, the scene between them. */
+@media (pointer: coarse) and (orientation: landscape) and (max-height: 560px) {
+  .not-found {
+    padding-block: 0.25rem;
+  }
+  .not-found h1 {
+    font-size: 1.6rem;
+    margin: 0;
+  }
+  .not-found .copy p {
+    font-size: 0.85rem;
+    margin: 0;
+  }
+  .not-found .wall {
+    flex-flow: row wrap;
+    justify-content: center;
+    align-items: center;
+    column-gap: 0.6rem;
+  }
+  .not-found .wall strong,
+  .not-found .wall span {
+    font-size: 1rem;
+  }
+  .not-found .wall a {
+    min-height: 32px;
+    margin: 0;
+  }
+  .not-found .stage {
+    width: calc(100% - 21rem);
+    align-self: center;
+    flex-basis: 120px;
+    min-height: 120px;
+    margin: 0;
+  }
+  .pad {
+    position: absolute;
+    inset: auto 0.75rem 0.5rem;
+    width: auto;
+    grid-template-columns: repeat(3, 3rem) 1fr repeat(2, 3.25rem);
+    grid-template-rows: repeat(3, min(3rem, 13vh));
+    pointer-events: none;
+  }
+  .pad button {
+    pointer-events: auto;
+  }
+}
+/* The verse page uses the whole window: title on top, the two languages side by side. */
+.message {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  min-height: 100dvh;
+  max-width: 68rem;
+  padding-block: 2rem;
+}
+.message h1 {
+  font-size: clamp(min(2rem, 7vw), 5vw, 3.25rem);
+}
+.message .verses {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+  gap: 2rem;
+  width: 100%;
+  margin-block: clamp(2rem, 8vh, 5rem);
+}
+.message blockquote {
+  margin: 0;
+  padding-inline: 1.5rem;
+  font-size: clamp(1.35rem, 2.4vw, 1.9rem);
+  line-height: 1.6;
+}
+.message blockquote + blockquote {
+  border-left: 1px solid var(--line, #1f4a48);
+}
+.message cite {
+  display: block;
+  margin-top: 1rem;
+}
+@media (max-width: 700px) {
+  .message blockquote + blockquote {
+    border-left: 0;
+  }
+}
+.verse-lamp {
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+.verse-lamp img {
+  display: block;
+  filter: grayscale(1) brightness(0.6);
+  transition: filter 0.3s;
+}
+.lit .verse-lamp img {
+  filter: none;
+}
+.beam {
+  position: fixed;
+  left: 0;
+  top: 0;
+  height: 180px;
+  transform-origin: left center;
+  background: linear-gradient(90deg, rgba(150, 245, 255, 0.28), rgba(150, 245, 255, 0.04));
+  clip-path: polygon(0 45%, 100% 0, 100% 100%, 0 55%);
+  pointer-events: none;
+  opacity: 0;
+}
+.lit .beam {
+  opacity: 1;
+}
+.message blockquote {
+  transition: opacity 0.3s, text-shadow 0.3s;
+}
+.lit .message blockquote {
+  opacity: 0.35;
+}
+.lit .message blockquote.shining {
+  opacity: 1;
+  text-shadow: 0 0 18px rgba(150, 245, 255, 0.55);
+}
+.verse-lamp img {
+  transition: filter 0.3s, transform 0.25s;
+}
+/* A lantern waking up, turning smoothly, and leaving a pool of light where it lands. */
+.verse-lamp img {
+  transition: filter 0.3s, transform 0.4s cubic-bezier(0.3, 1.4, 0.5, 1);
+}
+.lit .beam {
+  animation: wake 0.6s ease-out;
+}
+.beam::after {
+  content: "";
+  position: absolute;
+  right: -110px;
+  top: -20px;
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(150, 245, 255, 0.16), transparent);
+}
+.beam {
+  clip-path: none;
+  background: none;
+}
+.beam::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(150, 245, 255, 0.3), rgba(150, 245, 255, 0.03));
+  clip-path: polygon(0 45%, 100% 0, 100% 100%, 0 55%);
+}
+@keyframes wake {
+  0%, 30% { opacity: 0; }
+  15%, 45% { opacity: 0.8; }
+  100% { opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lit .beam {
+    animation: none;
+  }
+  .verse-lamp img {
+    transition: none;
+  }
+}
+/* His portrait beside the name; on narrow screens it sits above it. */
+#home {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: 2rem;
+  align-items: center;
+}
+#home > * {
+  grid-column: 1;
+}
+#home > .portrait {
+  grid-column: 2;
+  grid-row: 1 / span 4;
+  width: clamp(180px, 22vw, 260px);
+  height: auto;
+  border: 3px solid #00ff41;
+  border-radius: 50%;
+  box-shadow: 0 0 28px rgba(0, 255, 65, 0.25);
+}
+@media (max-width: 700px) {
+  #home {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  #home > .portrait {
+    grid-column: 1;
+    grid-row: auto;
+    width: 150px;
+    margin-bottom: 1rem;
+  }
+}
+/* Both languages line up: balanced lines and the two references on the same baseline. */
+.message blockquote {
+  display: flex;
+  flex-direction: column;
+  padding-inline: 2rem;
+}
+.message blockquote p {
+  margin: 0 0 auto;
+  text-wrap: balance;
+}
+.message blockquote cite {
+  margin-top: 1.75rem;
+  color: var(--text);
+  font-size: 1.15rem;
+  font-style: normal;
+  letter-spacing: 0.04em;
+}
+/* He faces right, so the portrait goes on the left, looking at the name. */
+@media (min-width: 701px) {
+  #home {
+    grid-template-columns: auto minmax(0, 1fr);
+    column-gap: 3rem;
+  }
+  #home > * {
+    grid-column: 2;
+  }
+  #home > .portrait {
+    grid-column: 1;
+  }
+}
+/* Portrait and name are centred together, with even room above and below. */
+@media (min-width: 701px) {
+  #home {
+    grid-template-columns: auto auto;
+    justify-content: center;
+    column-gap: clamp(2rem, 5vw, 4rem);
+    padding-block: 3rem 2.5rem;
+  }
+}
+@media (max-width: 700px) {
+  #home {
+    justify-items: center;
+    text-align: center;
+  }
+  #home .title,
+  #home .actions {
+    justify-content: center;
+  }
+}
+/* A bigger circle on phones, so the face is easy to see. */
+@media (max-width: 700px) {
+  #home > .portrait {
+    width: 220px;
+  }
+}

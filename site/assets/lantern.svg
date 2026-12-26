@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 116 72">
+  <!-- Header version of the lantern beside the title: same shape and tilt, thicker lines. -->
+  <g transform="translate(0 4) rotate(-9 58 32)" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="6">
+    <path fill="#0b2415" stroke="#00ff41" d="M18 21h-8l-5 5v12l5 5h8M18 18h55v28H18zM73 18l17-10h14v48H90L73 46zM90 8v48"/>
+    <path stroke="#00e0ff" d="M34 39l8-14M50 39l8-14M54 9h14"/>
+    <path fill="#00e0ff" d="M107 14q11 18 0 36z"/>
+  </g>
+</svg>
