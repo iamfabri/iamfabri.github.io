@@ -21,6 +21,7 @@ export function renderAll() {
     "links-pt-br.html": renderRedirect("pt"),
     "ccof/index.html": renderShortcut(`${siteUrl}/claudia-cordeiro/`, "Claudia Cordeiro"),
     "sitemap.xml": renderSitemap(),
+    "ads.txt": "google.com, pub-5964774726830678, DIRECT, f08c47fec0942fa0\n",
     "robots.txt": `User-agent: *\nAllow: /\nSitemap: ${siteUrl}/sitemap.xml\nSitemap: ${siteUrl}/english/sitemap.xml\nSitemap: ${siteUrl}/portugues/sitemap.xml\nSitemap: ${siteUrl}/blog/sitemap.xml\nSitemap: ${siteUrl}/monitor-test/sitemap.xml\nSitemap: ${siteUrl}/portfolio/sitemap.xml\n`,
   };
 }
